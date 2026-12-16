@@ -93,7 +93,8 @@ openfst-$(OPENFST_VERSION).tar.gz:
 	  cp -p "$(DOWNLOAD_DIR)/openfst-$(OPENFST_VERSION).tar.gz" .; \
 	else \
 	  $(WGET) -nv -T 10 -t 1 http://www.openfst.org/twiki/pub/FST/FstDownload/openfst-$(OPENFST_VERSION).tar.gz || \
-	  $(WGET) -nv -T 10 -t 3 -c https://www.openslr.org/resources/2/openfst-$(OPENFST_VERSION).tar.gz; \
+	  $(WGET) -nv -T 10 -t 3 -c https://www.openslr.org/resources/2/openfst-$(OPENFST_VERSION).tar.gz || \
+	  $(WGET) -nv -T 10 -t 1 https://github.com/ZalozbaDev/mirror-openfst-releases/raw/refs/heads/main/openfst-1.8.4.tar.gz; \
 	fi
 
 openfst_cleaned:
