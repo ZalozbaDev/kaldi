@@ -1,8 +1,11 @@
 name: Docker Image CI
 
 on:
-  schedule:
-  - cron: '37 2 * * 1'
+  push:
+    branches:
+      - 'master'
+    tags:
+      - "v*"
 
   workflow_dispatch:
     inputs:
@@ -23,7 +26,7 @@ jobs:
 
   enable_build:
     #if: github.repository_owner == 'jtrmal' || github.repository_owner == 'kaldi-asr'
-    if: github.repository_owner == 'kaldi-asr'
+    if: github.repository_owner == 'ZalozbaDev'
     runs-on: ubuntu-latest
     outputs:
       enabled: ${{ steps.set-enabled.outputs.enabled }}
