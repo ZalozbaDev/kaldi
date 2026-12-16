@@ -21,7 +21,7 @@ RUN apt-get update && \
         python-is-python3 && \
     rm -rf /var/lib/apt/lists/*
 
-
+RUN touch a 
 RUN git clone --depth 1 https://github.com/ZalozbaDev/kaldi.git /opt/kaldi #EOL
 RUN    cd /opt/kaldi/tools && \
        ./extras/install_openblas.sh  && \
