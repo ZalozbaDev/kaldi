@@ -22,7 +22,7 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 
-RUN git clone --depth 1 https://github.com/kaldi-asr/kaldi.git /opt/kaldi #EOL
+RUN git clone --depth 1 https://github.com/ZalozbaDev/kaldi.git /opt/kaldi #EOL
 RUN    cd /opt/kaldi/tools && \
        ./extras/install_openblas.sh  && \
        make -j 5 && \
